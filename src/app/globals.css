@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0A0A0A;
+  --ink-soft: #1A1A18;
+  --bone: #F5F3EF;
+  --bone-dim: #EAE7DF;
+  --ochre: #B68A35;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bone);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--ink); color: var(--bone); }
+
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: var(--bone); }
+::-webkit-scrollbar-thumb { background: var(--ink); border-radius: 0; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--ochre);
+  outline-offset: 3px;
+}
+
+/* === RULE LINE SYSTEM — signature element, lifted from the logo === */
+.rule {
+  height: 1px;
+  background: var(--ink);
+  transform-origin: left center;
+}
+.rule-bone { background: var(--bone); }
+.rule-ochre { background: var(--ochre); }
+
+.rule-pair {
+  position: relative;
+  padding: 0.15em 0;
+}
+.rule-pair::before,
+.rule-pair::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--ink);
+}
+.rule-pair::before { top: 0; }
+.rule-pair::after { bottom: 0; }
+
+/* Animated underline-draw, used under eyebrows/section labels */
+.eyebrow-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.eyebrow-rule::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--ochre);
+  display: inline-block;
+}
+
+/* === Logo-style J-monogram mark, reused as a loading / decorative glyph === */
+.jj-mark {
+  font-family: var(--font-instrument), serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* === Magnetic button shell (JS adds transform via inline style) === */
+.btn-magnetic {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  transition: transform 0.25s cubic-bezier(0.2,0.9,0.3,1.2), background 0.2s ease, color 0.2s ease;
+  will-change: transform;
+}
+
+.btn-ink {
+  background: var(--ink);
+  color: var(--bone);
+}
+.btn-ink:hover { background: var(--ochre); color: var(--ink); }
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+}
+.btn-outline:hover { background: var(--ink); color: var(--bone); }
+
+.btn-outline-dark {
+  background: transparent;
+  border: 1.5px solid var(--bone);
+  color: var(--bone);
+}
+.btn-outline-dark:hover { background: var(--bone); color: var(--ink); }
+
+/* === Editorial card: no border, just rule lines top/bottom === */
+.editorial-card {
+  position: relative;
+  padding: 1.75rem;
+}
+.editorial-card + .editorial-card {
+  border-top: 1px solid var(--line);
+}
+
+/* Numbered list marker, mono, like a spec sheet */
+.spec-number {
+  font-family: var(--font-jbmono), monospace;
+  font-size: 0.7rem;
+  color: var(--ochre);
+  letter-spacing: 0.05em;
+}
+
+/* Section spacing */
+.section-padding { padding: 4.5rem 0; }
+@media (min-width: 768px) { .section-padding { padding: 7rem 0; } }
+
+/* Dark band sections (footer / certain features) */
+.ink-band { background-color: var(--ink); color: var(--bone); }
+
+/* Sticky nav */
+.nav-solid {
+  background: rgba(245,243,239,0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Ticking live-status dot (subtle, not a glow) */
+.status-tick {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ochre);
+  display: inline-block;
+  animation: tick 1.6s ease-in-out infinite;
+}
+
+/* Mobile CTA bar */
+.mobile-cta-bar { display: none; }
+@media (max-width: 768px) {
+  .mobile-cta-bar {
+    display: flex;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 100;
+  }
+}
+
+/* Hairline grid texture, very subtle, editorial not techy */
+.hairline-grid {
+  background-image: linear-gradient(rgba(10,10,10,0.025) 1px, transparent 1px);
+  background-size: 100% 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
